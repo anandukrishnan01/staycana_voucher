@@ -1,0 +1,233 @@
+.app-layout {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 400px;
+    background-color: #1e1e1e;
+    padding: 30px;
+    overflow-y: auto;
+    border-right: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.brand h1 {
+    color: var(--primary-gold);
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.brand p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 5px 0 0 0;
+}
+
+.preview-area {
+    flex: 1;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    overflow: auto;
+}
+
+.preview-label {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+/* Form Styles */
+.form-container h2 {
+    font-size: 1.2rem;
+    color: #fff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    color: var(--primary-gold);
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    background: #121212;
+    border: 1px solid #333;
+    padding: 10px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-gold);
+    outline: none;
+}
+
+.input-group input:disabled {
+    background: #1a1a1a;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.download-btn {
+    margin-top: 20px;
+    /* Fixed spacing closer to form */
+    background: var(--primary-gold);
+    color: #000;
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.download-btn:hover {
+    filter: brightness(1.1);
+}
+
+.download-btn:active {
+    transform: scale(0.98);
+}
+
+.preview-scale-wrapper {
+    transform-origin: top center;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+/* RESPONSIVE MEDIA QUERIES (Screen Only) */
+@media screen and (max-width: 1400px) {
+    .preview-scale-wrapper {
+        transform: scale(0.65);
+    }
+}
+
+@media screen and (max-width: 1100px) {
+    .preview-scale-wrapper {
+        transform: scale(0.5);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        max-height: auto;
+        /* Allow full height or limited */
+    }
+
+    .preview-area {
+        padding: 20px;
+        min-height: 500px;
+        /* Ensure space for preview */
+    }
+
+    .preview-scale-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        transform: scale(0.48);
+        /* Increased from 0.35 */
+        margin-top: 0;
+    }
+}
+
+@media screen and (max-width: 450px) {
+
+    /* iPhone 13 width range approx 390px */
+    .preview-scale-wrapper {
+        transform: scale(0.46);
+        /* Increased from 0.32 */
+        margin-top: 0px;
+        margin-left: 0;
+        margin-bottom: -400px;
+        /* Reduce gap below */
+    }
+}
+
+
+/* PRINT STYLES */
+@media print {
+    @page {
+        size: A4;
+        margin: 0mm !important;
+        /* Critical for removing white borders */
+    }
+
+    body,
+    html {
+        margin: 0;
+        padding: 0;
+        background-color: #121212 !important;
+        /* Force dark background */
+        color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        min-height: 100%;
+        width: 100%;
+    }
+
+    .sidebar,
+    .preview-label,
+    .download-btn,
+    .brand {
+        display: none !important;
+    }
+
+    .app-layout {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        background-color: #121212 !important;
+    }
+
+    .preview-area {
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        display: block;
+        overflow: visible;
+    }
+
+    .preview-scale-wrapper {
+        transform: none !important;
+        width: 100%;
+        margin: 0;
+    }
+}
